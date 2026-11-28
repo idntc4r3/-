@@ -1,5 +1,7 @@
 """Activation layers for NanoTorch."""
 
+import math
+
 from nanotorch.tensor import Tensor
 
 
@@ -18,6 +20,29 @@ class ReLU:
 
     def parameters(self) -> list[Tensor]:
         """Return an empty list because ReLU has no trainable parameters."""
+        return []
+
+
+class GELU:
+    """Gaussian error linear unit with the standard tanh approximation.
+
+    Computes 0.5 * x * (1 + tanh(sqrt(2/pi) * (x + 0.044715*x^3))).
+    NanoTorch differentiates this expression using its existing tensor graph.
+    """
+
+    def forward(self, x: Tensor) -> Tensor:
+        """Evaluate the activation while retaining its computation graph."""
+        if not isinstance(x, Tensor):
+            raise TypeError("GELU expects a Tensor input")
+        inner = math.sqrt(2.0 / math.pi) * (x + 0.044715 * (x ** 3))
+        return 0.5 * x * (1.0 + inner.tanh())
+
+    def __call__(self, x: Tensor) -> Tensor:
+        """Evaluate the layer."""
+        return self.forward(x)
+
+    def parameters(self) -> list[Tensor]:
+        """Return an empty list because GELU has no trainable parameters."""
         return []
 
 
