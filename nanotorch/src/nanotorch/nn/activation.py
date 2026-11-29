@@ -46,6 +46,24 @@ class GELU:
         return []
 
 
+class SiLU:
+    """Apply the sigmoid linear unit, also called Swish: x * sigmoid(x)."""
+
+    def forward(self, x: Tensor) -> Tensor:
+        """Evaluate the activation while retaining its computation graph."""
+        if not isinstance(x, Tensor):
+            raise TypeError("SiLU expects a Tensor input")
+        return x * x.sigmoid()
+
+    def __call__(self, x: Tensor) -> Tensor:
+        """Evaluate the layer."""
+        return self.forward(x)
+
+    def parameters(self) -> list[Tensor]:
+        """Return an empty list because SiLU has no trainable parameters."""
+        return []
+
+
 class LeakyReLU:
     """Apply x when positive and negative_slope * x otherwise."""
 
