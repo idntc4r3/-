@@ -2,6 +2,7 @@
 
 from typing import Protocol
 
+from nanotorch.nn._trainable import Trainable
 from nanotorch.tensor import Tensor
 
 
@@ -13,7 +14,7 @@ class Layer(Protocol):
     def parameters(self) -> list[Tensor]: ...
 
 
-class Sequential:
+class Sequential(Trainable):
     """Apply layers in order and expose their unique trainable tensors.
 
     Nested Sequential containers and reused layers are supported. An empty

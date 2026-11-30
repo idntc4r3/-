@@ -1,9 +1,10 @@
 """Normalization layers using NanoTorch's tensor operations."""
 
+from nanotorch.nn._trainable import Trainable
 from nanotorch.tensor import Tensor
 
 
-class LayerNorm:
+class LayerNorm(Trainable):
     """Normalize the final dimensions using population variance.
 
     Optional trainable weight and bias have ``normalized_shape`` and

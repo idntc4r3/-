@@ -4,10 +4,11 @@ from typing import Any
 
 import numpy as np
 
+from nanotorch.nn._trainable import Trainable
 from nanotorch.tensor import Tensor
 
 
-class Embedding:
+class Embedding(Trainable):
     """Map integer indices to rows of a learnable embedding matrix.
 
     Values initialize independently from a standard normal distribution.

@@ -6,10 +6,11 @@ import math
 
 import numpy as np
 
+from nanotorch.nn._trainable import Trainable
 from nanotorch.tensor import Tensor
 
 
-class Linear:
+class Linear(Trainable):
     """Apply ``y = x @ weight.T + bias`` along the final input dimension.
 
     Weights have shape ``(out_features, in_features)``. Parameters are
