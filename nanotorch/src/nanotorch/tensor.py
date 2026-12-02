@@ -113,6 +113,20 @@ class Tensor:
         return self.__add__(other)
 
 
+    def __abs__(self) -> Tensor:
+        """Apply absolute value elementwise; its derivative at zero is zero."""
+        sign = np.sign(self.data)
+        out = Tensor(np.abs(self.data), requires_grad=self.requires_grad, _children=(self,), _op="abs")
+
+        def _backward() -> None:
+            if out.grad is None or not self.requires_grad:
+                return
+            grad = out.grad * sign
+            self.grad = grad if self.grad is None else self.grad + grad
+
+        out._backward = _backward
+        return out
+
     def __neg__(self) -> Tensor:
         out = Tensor(-self.data, requires_grad=self.requires_grad, _children=(self,), _op="neg")
 
