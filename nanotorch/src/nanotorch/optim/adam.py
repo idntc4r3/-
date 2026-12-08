@@ -39,8 +39,7 @@ class Adam:
             if param.grad is None:
                 continue
             grad = -param.grad if self.maximize else param.grad
-            if self.weight_decay:
-                grad = grad + self.weight_decay * param.data
+            grad = self._apply_weight_decay(param, grad)
             if param not in self._state:
                 self._state[param] = (0, np.zeros_like(param.data), np.zeros_like(param.data),
                                       np.zeros_like(param.data))
@@ -56,6 +55,10 @@ class Adam:
             denominator = np.sqrt(variance / (1 - beta2 ** step)) + self.eps
             param.data[...] -= self.lr * (first / (1 - beta1 ** step)) / denominator
             self._state[param] = (step, first, second, maximum)
+
+    def _apply_weight_decay(self, param: Tensor, grad: np.ndarray) -> np.ndarray:
+        """Apply coupled weight decay to the gradient."""
+        return grad + self.weight_decay * param.data if self.weight_decay else grad
 
     def zero_grad(self, set_to_none: bool = True) -> None:
         """Clear accumulated gradients or replace them with zero arrays."""
