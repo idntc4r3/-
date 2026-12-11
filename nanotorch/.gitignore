@@ -84,4 +84,4 @@ Desktop.ini
 *.npy
 *.pt
 *.pth
-data/
+/data/
